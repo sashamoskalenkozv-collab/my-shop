@@ -1,7 +1,14 @@
 <template>
   <div>
-    <h2>Пошук товарів</h2>
-    <input v-model="searchQuery" placeholder="Введіть назву товару" />
+    <div class="products-page">
+      <div class="page-heading">
+        <h1>Пошук товарів</h1>
+      </div>
+      <div class="search-panel">
+        <h2>Знайдіть свій товар</h2>
+        <input v-model="searchQuery" placeholder="Введіть назву товару" />
+      </div>
+    </div>
     <ManageCart />
     <ProductList :products="filteredProducts" />
   </div>
@@ -68,8 +75,52 @@ function removeItem(index) {
 };
 </script>
 
-  <!-- Приклад домашнього завдання -->
 <style scoped>
+.products-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-heading {
+  padding: 34px;
+  border-radius: 20px;
+  background:
+    linear-gradient(120deg, rgba(23, 23, 23, 0.96), rgba(185, 28, 28, 0.88)),
+    #171717;
+  color: #fff;
+  box-shadow: 0 16px 36px rgba(20, 20, 20, 0.16);
+}
+
+.page-heading h1 {
+  max-width: 620px;
+  margin: 6px 0 0;
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.08;
+}
+
+.eyebrow {
+  color: #cfd1ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.search-panel {
+  padding: 18px;
+  border: 1px solid #e8ebf2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+}
+
+.search-panel h2 {
+  margin: 0 0 12px;
+  text-align: left;
+  font-size: 16px;
+}
+
 input {
   width: 100%; /* Займає всю ширину контейнера */
   max-width: 600px; /* Обмеження ширини */
@@ -89,5 +140,12 @@ input:focus {
 h2 {
   text-align: center; /* Текст по центру */
   margin-bottom: 20px; /* Відступ знизу */
+  color: #fecaca;
+}
+
+@media (max-width: 600px) {
+  .page-heading {
+    padding: 24px 20px;
+  }
 }
 </style>

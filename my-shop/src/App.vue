@@ -1,7 +1,6 @@
 <template>
-  <div id="app">
-  <router-view></router-view> 
-    
+  <div id="app" class="app-shell">
+    <router-view />
     <FooterComponent />
   </div>
 </template>
@@ -15,3 +14,11 @@ export default {
   },
 }
 </script>
+
+<style>
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+</style>
