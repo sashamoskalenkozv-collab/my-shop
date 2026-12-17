@@ -6,10 +6,11 @@
         <span class="brand-name">My Shop</span>
       </router-link>
 
-      <nav class="navigation" aria-label="Навігація">
-        <router-link to="/admin/products" class="nav-link">Головна</router-link>
-        <router-link to="/admin/reviews" class="nav-link">Відгуки</router-link>
-      </nav>
+      <nav>
+      <router-link to="/admin/products" active-class="active-link">Головна</router-link>
+      <router-link to="/admin/reviews" active-class="active-link">Відгуки</router-link>
+      <router-link to="/login" active-class="active-link">Особистий кабінет</router-link>
+    </nav> 
     </header>
 
     <main class="dashboard-content">
